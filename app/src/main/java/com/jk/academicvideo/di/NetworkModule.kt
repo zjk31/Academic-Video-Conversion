@@ -1,7 +1,9 @@
 package com.jk.academicvideo.di
 
 import com.jk.academicvideo.BuildConfig
+import com.jk.academicvideo.data.local.TokenManager
 import com.jk.academicvideo.data.remote.ApiService
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -12,12 +14,39 @@ import retrofit2.converter.gson.GsonConverterFactory
  */
 object NetworkModule {
 
+    // Token 管理器，需要在 Application 中初始化
+    lateinit var tokenManager: TokenManager
+
+    /**
+     * 初始化 TokenManager
+     */
+    fun initTokenManager(manager: TokenManager) {
+        tokenManager = manager
+    }
+
+    /**
+     * 认证拦截器 - 自动添加 Token
+     */
+    private val authInterceptor: Interceptor
+        get() = Interceptor { chain ->
+            val request = chain.request().newBuilder()
+            
+            // 添加 Authorization Header
+            if (::tokenManager.isInitialized) {
+                tokenManager.getAuthorizationHeader()?.let {
+                    request.addHeader("Authorization", it)
+                }
+            }
+            
+            chain.proceed(request.build())
+        }
+
     private val okHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .addInterceptor(HttpLoggingInterceptor().apply {
                 level = HttpLoggingInterceptor.Level.BODY
             })
-            // TODO: 添加 Token 拦截器
+            .addInterceptor(authInterceptor)
             .build()
     }
 
@@ -31,5 +60,18 @@ object NetworkModule {
 
     val apiService: ApiService by lazy {
         retrofit.create(ApiService::class.java)
+    }
+
+    // Repository 实例
+    val authRepository: com.jk.academicvideo.data.repository.AuthRepository by lazy {
+        com.jk.academicvideo.data.repository.AuthRepository(apiService)
+    }
+
+    val videoRepository: com.jk.academicvideo.data.repository.VideoRepository by lazy {
+        com.jk.academicvideo.data.repository.VideoRepository(apiService)
+    }
+
+    val learningRepository: com.jk.academicvideo.data.repository.LearningRepository by lazy {
+        com.jk.academicvideo.data.repository.LearningRepository(apiService)
     }
 }
