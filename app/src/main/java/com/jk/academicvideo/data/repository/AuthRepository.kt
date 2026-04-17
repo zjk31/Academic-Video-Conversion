@@ -1,6 +1,5 @@
 package com.jk.academicvideo.data.repository
 
-import com.jk.academicvideo.data.model.ApiResponse
 import com.jk.academicvideo.data.model.AuthResponse
 import com.jk.academicvideo.data.model.LoginRequest
 import com.jk.academicvideo.data.model.RegisterRequest
