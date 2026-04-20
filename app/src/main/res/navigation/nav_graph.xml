@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/videoListFragment">
+
+    <!-- 视频列表 -->
+    <fragment
+        android:id="@+id/videoListFragment"
+        android:name="com.jk.academicvideo.ui.video.VideoListFragment"
+        android:label="视频列表"
+        tools:layout="@layout/fragment_video_list">
+
+        <action
+            android:id="@+id/action_videoList_to_videoDetail"
+            app:destination="@id/videoDetailFragment" />
+
+        <action
+            android:id="@+id/action_videoList_to_upload"
+            app:destination="@id/uploadVideoFragment" />
+    </fragment>
+
+    <!-- 视频详情/播放 -->
+    <fragment
+        android:id="@+id/videoDetailFragment"
+        android:name="com.jk.academicvideo.ui.video.VideoDetailFragment"
+        android:label="视频详情"
+        tools:layout="@layout/fragment_video_detail">
+
+        <argument
+            android:name="videoId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_videoDetail_to_knowledgeGraph"
+            app:destination="@id/knowledgeGraphFragment" />
+    </fragment>
+
+    <!-- 上传视频 -->
+    <fragment
+        android:id="@+id/uploadVideoFragment"
+        android:name="com.jk.academicvideo.ui.video.UploadVideoFragment"
+        android:label="上传视频"
+        tools:layout="@layout/fragment_upload_video" />
+
+    <!-- 知识图谱 -->
+    <fragment
+        android:id="@+id/knowledgeGraphFragment"
+        android:name="com.jk.academicvideo.ui.knowledge.KnowledgeGraphFragment"
+        android:label="知识图谱"
+        tools:layout="@layout/fragment_knowledge_graph">
+
+        <argument
+            android:name="videoId"
+            android:defaultValue="-1"
+            app:argType="integer" />
+    </fragment>
+
+    <!-- 学习记录 -->
+    <fragment
+        android:id="@+id/learningFragment"
+        android:name="com.jk.academicvideo.ui.learning.LearningFragment"
+        android:label="学习记录"
+        tools:layout="@layout/fragment_learning" />
+
+    <!-- 个人中心 -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.jk.academicvideo.ui.profile.ProfileFragment"
+        android:label="我的"
+        tools:layout="@layout/fragment_profile">
+
+        <action
+            android:id="@+id/action_profile_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- 登录 -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.jk.academicvideo.ui.auth.LoginFragment"
+        android:label="登录"
+        tools:layout="@layout/fragment_login">
+
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment" />
+
+        <action
+            android:id="@+id/action_login_to_videoList"
+            app:destination="@id/videoListFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- 注册 -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.jk.academicvideo.ui.auth.RegisterFragment"
+        android:label="注册"
+        tools:layout="@layout/fragment_register">
+
+        <action
+            android:id="@+id/action_register_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>
