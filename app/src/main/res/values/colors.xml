@@ -2,4 +2,21 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gray">#FF666666</color>
+    <color name="gray_600">#FF757575</color>
+    <color name="light_gray">#FF999999</color>
+    <color name="text_secondary">#FF888888</color>
+    <color name="primary">#FF6200EE</color>
+    <color name="primary_dark">#FF3700B3</color>
+    <color name="accent">#FF03DAC5</color>
+    <color name="green_500">#FF4CAF50</color>
+    <color name="blue_500">#FF2196F3</color>
+    
+    <!-- 知识图谱节点颜色 -->
+    <color name="node_concept">#FF2196F3</color>
+    <color name="node_entity">#FF4CAF50</color>
+    <color name="node_event">#FFFF9800</color>
+    <color name="node_formula">#FF9C27B0</color>
+    <color name="node_definition">#FF00BCD4</color>
+    <color name="node_question">#FFE91E63</color>
 </resources>

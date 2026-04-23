@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/videoListFragment">
+    app:startDestination="@id/loginFragment">
 
     <!-- 视频列表 -->
     <fragment
@@ -31,10 +31,6 @@
         <argument
             android:name="videoId"
             app:argType="integer" />
-
-        <action
-            android:id="@+id/action_videoDetail_to_knowledgeGraph"
-            app:destination="@id/knowledgeGraphFragment" />
     </fragment>
 
     <!-- 上传视频 -->
@@ -44,25 +40,17 @@
         android:label="上传视频"
         tools:layout="@layout/fragment_upload_video" />
 
-    <!-- 知识图谱 -->
-    <fragment
-        android:id="@+id/knowledgeGraphFragment"
-        android:name="com.jk.academicvideo.ui.knowledge.KnowledgeGraphFragment"
-        android:label="知识图谱"
-        tools:layout="@layout/fragment_knowledge_graph">
-
-        <argument
-            android:name="videoId"
-            android:defaultValue="-1"
-            app:argType="integer" />
-    </fragment>
-
     <!-- 学习记录 -->
     <fragment
         android:id="@+id/learningFragment"
         android:name="com.jk.academicvideo.ui.learning.LearningFragment"
         android:label="学习记录"
-        tools:layout="@layout/fragment_learning" />
+        tools:layout="@layout/fragment_learning">
+
+        <action
+            android:id="@+id/action_learning_to_videoDetail"
+            app:destination="@id/videoDetailFragment" />
+    </fragment>
 
     <!-- 个人中心 -->
     <fragment

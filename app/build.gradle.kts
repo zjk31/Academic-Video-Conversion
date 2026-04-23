@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.navigation.safeargs)
+    id("kotlin-parcelize")
 }
 
 android {
@@ -26,7 +28,9 @@ android {
             )
         }
         debug {
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8000/api/v1/\"")
+            // Android模拟器访问本机: 10.0.2.2
+            // 真机调试: 使用实际服务器IP地址
+            buildConfigField("String", "BASE_URL", "\"http://47.103.114.206:8080/api/v1/\"")
         }
     }
     compileOptions {
@@ -79,6 +83,9 @@ dependencies {
 
     // CardView
     implementation("androidx.cardview:cardview:1.0.0")
+
+    // SwipeRefreshLayout
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 
     // Testing
     testImplementation(libs.junit)

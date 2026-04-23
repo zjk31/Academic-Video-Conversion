@@ -10,6 +10,8 @@ data class LearningRecord(
     val id: Int,
     @SerializedName("video_id")
     val videoId: Int,
+    @SerializedName("title")
+    val title: String?,  // 视频标题
     @SerializedName("user_id")
     val userId: Int,
     @SerializedName("progress")

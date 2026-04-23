@@ -11,76 +11,74 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:minHeight="120dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp">
 
-        <!-- 缩略图 -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="120dp">
-
-            <ImageView
-                android:id="@+id/thumbnail"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:background="?attr/colorSurfaceVariant"
-                tools:src="@drawable/ic_video" />
-
-            <!-- 时长 -->
-            <TextView
-                android:id="@+id/duration"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|end"
-                android:layout_margin="4dp"
-                android:background="#80000000"
-                android:padding="2dp 6dp"
-                android:textColor="@android:color/white"
-                android:textSize="12sp"
-                tools:text="12:34" />
-
-            <!-- 状态标签 -->
-            <TextView
-                android:id="@+id/statusBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="top|start"
-                android:layout_margin="4dp"
-                android:background="?attr/colorPrimary"
-                android:padding="2dp 6dp"
-                android:textColor="@android:color/white"
-                android:textSize="10sp"
-                tools:text="已完成" />
-        </FrameLayout>
-
-        <!-- 信息区域 -->
+        <!-- 左侧内容区域 -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="12dp">
+            android:layout_weight="1"
+            android:orientation="vertical">
 
+            <!-- 视频标题 - 放大 -->
             <TextView
                 android:id="@+id/title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="2"
+                android:maxLines="3"
                 android:textColor="?android:attr/textColorPrimary"
-                android:textSize="14sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
+                android:lineSpacingMultiplier="1.2"
                 tools:text="视频标题视频标题视频标题" />
 
+            <!-- 日期信息 -->
             <TextView
                 android:id="@+id/date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="12dp"
                 android:textColor="?android:attr/textColorSecondary"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 tools:text="2024-01-15" />
 
         </LinearLayout>
+
+        <!-- 右侧删除按钮 -->
+        <ImageButton
+            android:id="@+id/btnDelete"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="删除视频"
+            android:src="@drawable/ic_delete"
+            android:tint="@color/gray"
+            android:scaleType="centerInside" />
+
+        <!-- 隐藏的缩略图和状态视图（保留绑定代码兼容性） -->
+        <ImageView
+            android:id="@+id/thumbnail"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/duration"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/statusBadge"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
     </LinearLayout>
 
 </androidx.cardview.widget.CardView>

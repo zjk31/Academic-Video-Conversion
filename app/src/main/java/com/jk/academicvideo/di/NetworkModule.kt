@@ -1,5 +1,6 @@
 package com.jk.academicvideo.di
 
+import com.google.gson.GsonBuilder
 import com.jk.academicvideo.BuildConfig
 import com.jk.academicvideo.data.local.TokenManager
 import com.jk.academicvideo.data.remote.ApiService
@@ -30,14 +31,14 @@ object NetworkModule {
     private val authInterceptor: Interceptor
         get() = Interceptor { chain ->
             val request = chain.request().newBuilder()
-            
+
             // 添加 Authorization Header
             if (::tokenManager.isInitialized) {
                 tokenManager.getAuthorizationHeader()?.let {
                     request.addHeader("Authorization", it)
                 }
             }
-            
+
             chain.proceed(request.build())
         }
 
@@ -50,11 +51,15 @@ object NetworkModule {
             .build()
     }
 
+    private val gson by lazy {
+        GsonBuilder().create()
+    }
+
     private val retrofit: Retrofit by lazy {
         Retrofit.Builder()
             .baseUrl(BuildConfig.BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
     }
 
@@ -74,4 +79,5 @@ object NetworkModule {
     val learningRepository: com.jk.academicvideo.data.repository.LearningRepository by lazy {
         com.jk.academicvideo.data.repository.LearningRepository(apiService)
     }
+
 }

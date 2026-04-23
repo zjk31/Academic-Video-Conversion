@@ -1,106 +1,87 @@
 package com.jk.academicvideo.data.remote
 
-import com.jk.academicvideo.data.model.AddNoteRequest
-import com.jk.academicvideo.data.model.ApiResponse
 import com.jk.academicvideo.data.model.AuthResponse
-import com.jk.academicvideo.data.model.KnowledgeGraph
-import com.jk.academicvideo.data.model.LearningNote
-import com.jk.academicvideo.data.model.LearningRecord
-import com.jk.academicvideo.data.model.LearningStatistics
-import com.jk.academicvideo.data.model.LoginRequest
-import com.jk.academicvideo.data.model.PaginatedData
-import com.jk.academicvideo.data.model.RegisterRequest
-import com.jk.academicvideo.data.model.UpdateProgressRequest
-import com.jk.academicvideo.data.model.UploadVideoRequest
-import com.jk.academicvideo.data.model.UploadVideoResponse
 import com.jk.academicvideo.data.model.UserInfo
-import com.jk.academicvideo.data.model.VideoDetail
 import com.jk.academicvideo.data.model.VideoItem
-import com.jk.academicvideo.data.model.VideoKnowledgeGraph
+import com.jk.academicvideo.data.model.VideoDetail
+import com.jk.academicvideo.data.model.VideoSubmitRequest
 import com.jk.academicvideo.data.model.VideoSummaryDetail
+import com.jk.academicvideo.data.model.PaginatedData
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
+import retrofit2.http.Field
+import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
-import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
+import retrofit2.http.PUT
 
-/**
- * API 接口定义
- */
 interface ApiService {
 
-    // ==================== 用户认证 ====================
-
+    // 用户认证 - 直接返回响应（无包装）
+    @FormUrlEncoded
     @POST("users/register")
-    suspend fun register(@Body request: RegisterRequest): Response<ApiResponse<AuthResponse>>
+    suspend fun register(
+        @Field("username") username: String,
+        @Field("email") email: String,
+        @Field("password") password: String
+    ): Response<AuthResponse>
 
+    @FormUrlEncoded
     @POST("users/login")
-    suspend fun login(@Body request: LoginRequest): Response<ApiResponse<AuthResponse>>
+    suspend fun login(
+        @Field("username") username: String,
+        @Field("password") password: String
+    ): Response<AuthResponse>
 
     @GET("users/me")
-    suspend fun getCurrentUser(): Response<ApiResponse<UserInfo>>
+    suspend fun getCurrentUser(): Response<UserInfo>
 
-    // ==================== 视频管理 ====================
-
+    // 视频管理
     @GET("videos/")
     suspend fun getVideoList(
         @Query("skip") skip: Int = 0,
         @Query("limit") limit: Int = 20
-    ): Response<ApiResponse<PaginatedData<VideoItem>>>
+    ): Response<PaginatedData<VideoItem>>
 
     @GET("videos/{video_id}")
-    suspend fun getVideoDetail(@Path("video_id") videoId: Int): Response<ApiResponse<VideoDetail>>
+    suspend fun getVideoDetail(@Path("video_id") videoId: Int): Response<VideoDetail>
 
-    @POST("videos/")
-    suspend fun createVideo(@Body request: UploadVideoRequest): Response<ApiResponse<UploadVideoResponse>>
+    @POST("videos/submit")
+    suspend fun submitVideoUrl(
+        @Body request: VideoSubmitRequest
+    ): Response<Map<String, Any>>
+
+    @Multipart
+    @POST("videos/upload")
+    suspend fun uploadVideoFile(
+        @Part file: MultipartBody.Part,
+        @Part("title") title: RequestBody? = null
+    ): Response<Map<String, Any>>
 
     @DELETE("videos/{video_id}")
-    suspend fun deleteVideo(@Path("video_id") videoId: Int): Response<ApiResponse<Unit>>
+    suspend fun deleteVideo(@Path("video_id") videoId: Int): Response<Unit>
 
-    // ==================== 视频摘要 ====================
+    @PUT("videos/{video_id}/title")
+    suspend fun updateVideoTitle(
+        @Path("video_id") videoId: Int,
+        @Body request: com.jk.academicvideo.data.model.UpdateTitleRequest
+    ): Response<VideoDetail>
+
+    // 视频摘要与转写
+    @GET("videos/{video_id}/transcript")
+    suspend fun getVideoTranscript(@Path("video_id") videoId: Int): Response<Map<String, Any>>
+
+    @GET("videos/{video_id}/transcript/by-minute")
+    suspend fun getVideoTranscriptByMinute(@Path("video_id") videoId: Int): Response<Map<String, Any>>
 
     @GET("videos/{video_id}/summary")
-    suspend fun getVideoSummary(@Path("video_id") videoId: Int): Response<ApiResponse<VideoSummaryDetail>>
+    suspend fun getVideoSummary(@Path("video_id") videoId: Int): Response<VideoSummaryDetail>
 
-    @POST("videos/{video_id}/summary")
-    suspend fun generateSummary(@Path("video_id") videoId: Int): Response<ApiResponse<Unit>>
-
-    // ==================== 知识图谱 ====================
-
-    @GET("videos/{video_id}/knowledge-graph")
-    suspend fun getVideoKnowledgeGraph(@Path("video_id") videoId: Int): Response<ApiResponse<VideoKnowledgeGraph>>
-
-    @POST("videos/{video_id}/knowledge-graph")
-    suspend fun generateKnowledgeGraph(@Path("video_id") videoId: Int): Response<ApiResponse<Unit>>
-
-    @GET("knowledge-graph/nodes/{node_id}/related")
-    suspend fun getRelatedNodes(@Path("node_id") nodeId: String): Response<ApiResponse<KnowledgeGraph>>
-
-    // ==================== 学习记录 ====================
-
-    @GET("learning/records")
-    suspend fun getLearningRecords(): Response<ApiResponse<List<LearningRecord>>>
-
-    @POST("learning/progress")
-    suspend fun updateProgress(@Body request: UpdateProgressRequest): Response<ApiResponse<LearningRecord>>
-
-    @GET("learning/statistics")
-    suspend fun getLearningStatistics(): Response<ApiResponse<LearningStatistics>>
-
-    // ==================== 学习笔记 ====================
-
-    @GET("videos/{video_id}/notes")
-    suspend fun getVideoNotes(@Path("video_id") videoId: Int): Response<ApiResponse<List<LearningNote>>>
-
-    @POST("videos/{video_id}/notes")
-    suspend fun addNote(
-        @Path("video_id") videoId: Int,
-        @Body request: AddNoteRequest
-    ): Response<ApiResponse<LearningNote>>
-
-    @DELETE("notes/{note_id}")
-    suspend fun deleteNote(@Path("note_id") noteId: Int): Response<ApiResponse<Unit>>
 }

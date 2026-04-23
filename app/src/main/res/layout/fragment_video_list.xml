@@ -6,20 +6,28 @@
     android:layout_height="match_parent"
     tools:context=".ui.video.VideoListFragment">
 
-    <!-- 视频列表 -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:padding="8dp"
-        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-        app:spanCount="2"
-        tools:listitem="@layout/item_video" />
+        android:layout_height="match_parent">
+
+        <!-- 视频列表 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="8dp"
+            android:paddingBottom="64dp"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="2"
+            tools:listitem="@layout/item_video" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <!-- 空状态 -->
     <LinearLayout
-        android:id="@+id/emptyState"
+        android:id="@+id/emptyView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
@@ -28,9 +36,16 @@
         android:visibility="gone"
         tools:visibility="visible">
 
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:alpha="0.5"
+            android:src="@drawable/ic_video" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="暂无视频"
             android:textSize="18sp"
             android:textColor="?android:attr/textColorSecondary" />
@@ -52,15 +67,18 @@
         android:layout_gravity="center"
         android:visibility="gone" />
 
-    <!-- 上传按钮 -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabUpload"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+    <!-- 上传按钮 - 圆形按钮 -->
+    <ImageButton
+        android:id="@+id/btnUpload"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="120dp"
+        android:background="@drawable/bg_add_button"
         android:contentDescription="上传视频"
-        android:src="@drawable/ic_add"
-        app:backgroundTint="?attr/colorPrimary" />
+        android:padding="12dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_add" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

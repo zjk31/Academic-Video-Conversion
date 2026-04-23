@@ -37,6 +37,13 @@ class TokenManager(context: Context) {
     }
 
     /**
+     * 获取 Token（与getAccessToken相同，用于兼容）
+     */
+    fun getToken(): String? {
+        return getAccessToken()
+    }
+
+    /**
      * 获取完整的 Authorization Header
      */
     fun getAuthorizationHeader(): String? {

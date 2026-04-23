@@ -12,7 +12,9 @@ import com.jk.academicvideo.databinding.ItemVideoBinding
  * 视频列表适配器
  */
 class VideoAdapter(
-    private val onVideoClick: (VideoItem) -> Unit
+    private val onVideoClick: (VideoItem) -> Unit,
+    private val onVideoDelete: ((VideoItem) -> Unit)? = null,
+    private val onVideoLongClick: ((VideoItem) -> Unit)? = null
 ) : ListAdapter<VideoItem, VideoAdapter.VideoViewHolder>(VideoDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VideoViewHolder {
@@ -34,22 +36,26 @@ class VideoAdapter(
             binding.apply {
                 title.text = video.title ?: "未命名视频"
                 date.text = video.createdAt.substringBefore("T")
-                duration.text = formatDuration(video.duration)
+                duration.text = "-"  // 后端未返回时长
                 statusBadge.text = when (video.status) {
                     "completed" -> "已完成"
                     "processing" -> "处理中"
                     "pending" -> "待处理"
+                    "failed" -> "失败"
                     else -> video.status
                 }
 
                 root.setOnClickListener { onVideoClick(video) }
-            }
-        }
+                root.setOnLongClickListener {
+                    onVideoLongClick?.invoke(video)
+                    true
+                }
 
-        private fun formatDuration(seconds: Int): String {
-            val minutes = seconds / 60
-            val secs = seconds % 60
-            return String.format("%02d:%02d", minutes, secs)
+                // 删除按钮点击
+                btnDelete.setOnClickListener {
+                    onVideoDelete?.invoke(video)
+                }
+            }
         }
     }
 
