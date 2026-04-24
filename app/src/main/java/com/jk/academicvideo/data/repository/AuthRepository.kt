@@ -1,6 +1,7 @@
 package com.jk.academicvideo.data.repository
 
 import com.jk.academicvideo.data.model.AuthResponse
+import com.jk.academicvideo.data.model.RegisterRequest
 import com.jk.academicvideo.data.model.Result
 import com.jk.academicvideo.data.model.UserInfo
 import com.jk.academicvideo.data.remote.ApiService
@@ -14,9 +15,9 @@ class AuthRepository(private val apiService: ApiService) {
     /**
      * 用户注册
      */
-    suspend fun register(username: String, email: String, password: String): Result<AuthResponse> {
+    suspend fun register(request: RegisterRequest): Result<UserInfo> {
         return safeApiCallDirect {
-            apiService.register(username, email, password)
+            apiService.register(request)
         }
     }
 

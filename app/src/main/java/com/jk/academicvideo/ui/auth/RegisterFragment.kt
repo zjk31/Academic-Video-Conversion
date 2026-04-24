@@ -11,6 +11,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.jk.academicvideo.data.model.RegisterRequest
 import com.jk.academicvideo.data.model.Result
 import com.jk.academicvideo.databinding.FragmentRegisterBinding
 import com.jk.academicvideo.di.NetworkModule
@@ -80,7 +81,8 @@ class RegisterFragment : Fragment() {
         binding.btnRegister.isEnabled = false
 
         lifecycleScope.launch {
-            when (val result = NetworkModule.authRepository.register(username, email, password)) {
+            val request = RegisterRequest(username, email, password)
+            when (val result = NetworkModule.authRepository.register(request)) {
                 is Result.Success -> {
                     Toast.makeText(requireContext(), "注册成功，请登录", Toast.LENGTH_SHORT).show()
                     findNavController().popBackStack()

@@ -33,6 +33,21 @@ android {
             buildConfigField("String", "BASE_URL", "\"http://47.103.114.206:8080/api/v1/\"")
         }
     }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file("academicvideo.jks")
+            storePassword = "123456"
+            keyAlias = "academicvideo"
+            keyPassword = "123456"
+        }
+    }
+
+    buildTypes {
+        named("debug") {
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

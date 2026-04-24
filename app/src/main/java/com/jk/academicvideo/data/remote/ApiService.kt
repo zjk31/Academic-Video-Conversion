@@ -1,6 +1,7 @@
 package com.jk.academicvideo.data.remote
 
 import com.jk.academicvideo.data.model.AuthResponse
+import com.jk.academicvideo.data.model.RegisterRequest
 import com.jk.academicvideo.data.model.UserInfo
 import com.jk.academicvideo.data.model.VideoItem
 import com.jk.academicvideo.data.model.VideoDetail
@@ -25,13 +26,10 @@ import retrofit2.http.PUT
 interface ApiService {
 
     // 用户认证 - 直接返回响应（无包装）
-    @FormUrlEncoded
     @POST("users/register")
     suspend fun register(
-        @Field("username") username: String,
-        @Field("email") email: String,
-        @Field("password") password: String
-    ): Response<AuthResponse>
+        @Body request: RegisterRequest
+    ): Response<UserInfo>
 
     @FormUrlEncoded
     @POST("users/login")
