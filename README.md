@@ -11,7 +11,6 @@ AcademicVideo 是一款面向学术研究的视频学习应用，帮助用户高
 ### Android端
 - **语言**: Kotlin
 - **UI框架**: Jetpack Compose + Material Design 3
-- **架构模式**: MVVM + Clean Architecture
 - **网络**: Retrofit + OkHttp
 - **视频播放**: ExoPlayer
 - **导航**: Navigation Component
